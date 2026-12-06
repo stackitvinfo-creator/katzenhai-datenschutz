@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Katzenhai</title>
+  <script defer src="rueckmeldung.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #173a39;
+      background: #e8eee8;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    main {
+      width: min(100% - 2rem, 38rem);
+      margin: clamp(1rem, 5vw, 3rem) auto;
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid #b9ccc2;
+      border-top: 5px solid #b56a23;
+      border-radius: 1rem;
+      background: #fffaf0;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem 1rem;
+    }
+    .brand { font: bold 1.3rem Georgia, serif; }
+    .language { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    h1 { margin: 1.1rem 0 .45rem; line-height: 1.15; font-size: clamp(1.7rem, 6vw, 2.4rem); }
+    p { margin: .55rem 0; }
+    form { margin-top: 1.1rem; }
+    .field { display: grid; gap: .25rem; margin-bottom: .95rem; }
+    .field label { font-weight: 650; }
+    .optional { font-weight: 400; }
+    select, input, textarea, button { font: inherit; }
+    select, input, textarea {
+      min-height: 2.75rem;
+      border: 1px solid #6f8883;
+      border-radius: .4rem;
+      background: #fff;
+      color: inherit;
+      padding: .5rem .65rem;
+    }
+    textarea { min-height: 5.2rem; resize: vertical; }
+    input, textarea { width: 100%; }
+    :focus-visible { outline: 3px solid #006c69; outline-offset: 3px; }
+    button {
+      min-height: 2.75rem;
+      padding: .5rem 1rem;
+      border: 0;
+      border-radius: .45rem;
+      background: #244946;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .privacy { margin-top: 1rem; font-size: .9rem; }
+    a { color: #12615a; text-underline-offset: .15em; }
+    footer { border-top: 1px solid #cad4ca; margin-top: 1.3rem; padding-top: .8rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand">Katzenhai</span>
+      <div class="language" id="language-controls" hidden>
+        <label id="language-label" for="language">Sprache</label>
+        <select id="language">
+          <option value="de" lang="de">Deutsch</option>
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="nl" lang="nl">Nederlands</option>
+          <option value="pl" lang="pl">Polski</option>
+          <option value="tr" lang="tr">Türkçe</option>
+        </select>
+      </div>
+    </header>
+    <noscript>
+      <p>Die Originalformulare sind auf Deutsch und Englisch verfügbar. The original forms are available in German and English.</p>
+      <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdQbUW7S5aZGFCq-5M8r-RgybkbaihLtEQZ2E9h_o9cj4cA1g/viewform">Feedback</a> ·
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeluxbF7pfYUAR0aLyEFXHOAh2hSSz739sUc5S1Ioxt_v2BXg/viewform">Fehler melden / Report a bug</a></p>
+    </noscript>
+    <div id="content" hidden>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <form id="report" method="post" accept-charset="UTF-8">
+        <div id="fields"></div>
+        <button id="submit" type="submit"></button>
+        <div class="privacy">
+          <p id="privacy-note"></p>
+          <a id="privacy" href="index.html"></a> ·
+          <a id="google-privacy" href="https://policies.google.com/privacy">Google</a>
+        </div>
+      </form>
+      <footer><a id="original"></a></footer>
+    </div>
+  </main>
+</body>
+</html>
